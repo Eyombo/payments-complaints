@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Data stays out of GitHub: it can be re-downloaded (see data/README.md)
+# and rebuilt by running data.py.
+data/*
+!data/README.md
+*.duckdb
+*.duckdb.wal
+
+# Full clean exports are rebuilt by 04_export.sql. Small summary tables you
+# save to exports/ later (Session 1.4) are still committed.
+exports/complaints_clean.csv
+exports/complaints_clean.parquet
+
+# Editor and OS clutter
+.vscode/
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+~$*
