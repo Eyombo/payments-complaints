@@ -25,6 +25,14 @@ SELECT
 FROM complaints_clean;
 
 -- A few cleaned rows, to eyeball the date formatting.
-SELECT complaint_id, date_received, date_sent_to_company, received_date, days_to_company
+SELECT complaint_id, date_received, date_sent_to_company, received_date, received_month, days_to_company
 FROM complaints_clean
 LIMIT 5;
+
+-- Complaints per month: every received_month must be the 1st of a month.
+SELECT
+  received_month,
+  COUNT(*)                                           AS complaints
+FROM complaints_clean
+GROUP BY received_month
+ORDER BY received_month;

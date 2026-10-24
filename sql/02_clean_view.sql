@@ -48,6 +48,11 @@ SELECT
   CAST(received_ts AS DATE)                     AS received_date,
   CAST(sent_ts AS DATE)                         AS sent_date,
 
+  -- Month versions: each date rounded down to the 1st of its month
+  -- (2026-06-30 -> 2026-06-01), so GROUP BY puts a whole month in one row.
+  CAST(date_trunc('month', received_ts) AS DATE) AS received_month,
+  CAST(date_trunc('month', sent_ts) AS DATE)     AS sent_month,
+
   -- Days between the CFPB receiving a complaint and forwarding it, as a
   -- decimal (0.5 = 12 hours). epoch() gives seconds; 86400 seconds = 1 day.
   ROUND((epoch(sent_ts) - epoch(received_ts)) / 86400, 2) AS days_to_company,
