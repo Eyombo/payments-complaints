@@ -1,7 +1,7 @@
 -- 01_create_table.sql  (T-SQL, for SQL Server)
 -- Creates the PaymentsComplaints database and an empty, typed table for the
--- clean complaints. load_sqlserver.py runs this, then fills the table with
--- the rows from DuckDB's `complaints_clean` view.
+-- mapped complaints. load_sqlserver.py runs this, then fills the table with
+-- the rows from DuckDB's `complaints_mapped` view (clean data + root cause).
 --
 -- "GO" is not SQL: it is a batch separator. SQL Server needs CREATE DATABASE
 -- to finish before the next batch can USE it, so the file is split there.
@@ -16,12 +16,15 @@ USE PaymentsComplaints;
 GO
 
 -- Start from an empty table on every run, so the data always matches DuckDB.
+-- complaints_clean is the earlier version of this table (before the root
+-- cause columns existed); it is dropped so only the current table remains.
 DROP TABLE IF EXISTS dbo.complaints_clean;
+DROP TABLE IF EXISTS dbo.complaints_mapped;
 GO
 
 -- Column types mirror the DuckDB view. Text widths leave headroom above the
 -- longest value measured in the data (e.g. company names are at most 67 chars).
-CREATE TABLE dbo.complaints_clean (
+CREATE TABLE dbo.complaints_mapped (
   -- PRIMARY KEY: each complaint appears once, and lookups by ID are fast.
   complaint_id            BIGINT        NOT NULL PRIMARY KEY,
 
@@ -58,6 +61,11 @@ CREATE TABLE dbo.complaints_clean (
 
   -- Tag flags split out of the original Tags text.
   is_older_american       BIT           NOT NULL,
-  is_servicemember        BIT           NOT NULL
+  is_servicemember        BIT           NOT NULL,
+
+  -- From the root cause mapping (sql/seeds/issue_root_cause.csv).
+  -- NOT NULL: the DuckDB pipeline already guarantees every issue is mapped.
+  root_cause              NVARCHAR(100) NOT NULL,
+  owner_team              NVARCHAR(100) NOT NULL
 );
 GO

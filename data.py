@@ -18,7 +18,7 @@ os.chdir(Path(__file__).resolve().parent)
 # GitHub by .gitignore, because it can be rebuilt from the CSV at any time.
 con = duckdb.connect("data/complaints.duckdb")
 
-# The export step (04_export.sql) writes files here; DuckDB's COPY cannot
+# The export step (07_export.sql) writes files here; DuckDB's COPY cannot
 # create folders itself, so make sure it exists first.
 Path("exports").mkdir(exist_ok=True)
 

@@ -23,17 +23,32 @@ The raw data isn't stored in this repo. [data/README.md](data/README.md) explain
 ## Method
 
 ```
-CSV  →  01_load_raw  →  02_clean_view  →  03_checks  →  04_export  →  Power BI
-        (all text)      (typed view)      (sanity)      (CSV + Parquet)
+CSV → 01_load_raw → 02_clean_view → 03_checks → 04_root_cause_mapping → 05_complaints_mapped → 06_issue_shares → 07_export → Power BI
+      (all text)    (typed view)    (sanity)    (seed CSV + checks)     (join)                 (analysis)        (CSV + Parquet)
 ```
 
 1. **Load** (`sql/01_load_raw.sql`): the CSV goes into a DuckDB table `raw`, with every column as text so no value is lost to a wrong type guess.
 2. **Clean** (`sql/02_clean_view.sql`): a typed view `complaints_clean` parses the ISO 8601 UTC timestamps, turns the literal `"None"` into NULL, masks out `XXXXX` ZIP codes, splits Tags into two flags and adds `days_to_company`.
 3. **Check** (`sql/03_checks.sql`): row counts match (37,218 in and out), no dates fail to parse, plus a summary of the date range and response times.
-4. **Export** (`sql/04_export.sql`): writes the clean data to CSV and Parquet for Power BI.
-   - **SQL Server** (`load_sqlserver.py`): optionally also publishes the clean data to a SQL Server Express database `PaymentsComplaints`, table `dbo.complaints_clean`, with T-SQL scripts in `sql_server/` (create table, then checks that match the DuckDB results).
-5. **Analyse**: TODO (Sessions 1.3–1.4): issue shares, monthly trend, company timely-response ranking with a minimum-volume threshold.
-6. **Dashboard**: TODO (Sessions 1.5–1.6): Power BI, 3 pages (overview, issues, companies).
+4. **Map root causes** (`sql/04_root_cause_mapping.sql`): loads `sql/seeds/issue_root_cause.csv`, which maps the 16 CFPB issues to 5 root causes and the team that owns each. The pipeline stops if any issue is unmapped, misspelled or listed twice.
+5. **Join** (`sql/05_complaints_mapped.sql`): view `complaints_mapped` = every clean complaint plus `root_cause` and `owner_team`. Checks that the join keeps exactly 37,218 rows.
+6. **Issue shares** (`sql/06_issue_shares.sql`): each issue's share of all complaints, using a grand-total window function.
+7. **Export** (`sql/07_export.sql`): writes `complaints_mapped` to CSV and Parquet for Power BI.
+   - **SQL Server** (`load_sqlserver.py`): optionally also publishes it to a SQL Server Express database `PaymentsComplaints`, table `dbo.complaints_mapped`, with T-SQL scripts in `sql_server/` (create table, then checks that match the DuckDB results).
+8. **Analyse**: TODO (Sessions 1.3–1.4): monthly trend, company timely-response ranking with a minimum-volume threshold.
+9. **Dashboard**: TODO (Sessions 1.5–1.6): Power BI, 3 pages (overview, issues, companies).
+
+### Root cause mapping
+
+| Root cause | Owner team | Complaints | Share |
+|---|---|---|---|
+| Fraud and unauthorized activity | Fraud and risk operations | 17,878 | 48.0% |
+| Transaction failure or delay | Payment operations | 9,487 | 25.5% |
+| Account access and management | Account operations | 6,439 | 17.3% |
+| Fees and disclosures | Product and compliance | 1,807 | 4.9% |
+| Customer service | Customer service | 1,607 | 4.3% |
+
+Judgement calls: "Lost or stolen money order" counts as a transaction failure, and "Incorrect exchange rate" and "Overdraft, savings, or rewards features" count as fees and disclosures.
 
 ## Data quality
 
@@ -78,14 +93,16 @@ py -3.13 data.py
 py -3.13 load_sqlserver.py
 ```
 
-`data.py` runs every file in `sql/` in numbered order and writes `exports/complaints_clean.parquet`, which the Power BI report loads.
+`data.py` runs every file in `sql/` in numbered order and writes `exports/complaints_mapped.parquet`, which the Power BI report loads.
 
 ## Repo layout
 
 ```
 payments-complaints/
 ├── data.py            runs the SQL pipeline
-├── sql/               01_load_raw → 04_export
+├── sql/               01_load_raw → 07_export (+ seeds/ mapping CSV)
+├── sql_server/        T-SQL to publish the data to SQL Server
+├── load_sqlserver.py  copies complaints_mapped into SQL Server
 ├── data/              raw CSV + DuckDB file (not in Git)
 ├── exports/           files for Power BI
 ├── images/            dashboard screenshots

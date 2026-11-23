@@ -10,10 +10,12 @@ data/*
 *.duckdb
 *.duckdb.wal
 
-# Full clean exports are rebuilt by 04_export.sql. Small summary tables you
+# Full exports are rebuilt by 07_export.sql. Small summary tables you
 # save to exports/ later (Session 1.4) are still committed.
 exports/complaints_clean.csv
 exports/complaints_clean.parquet
+exports/complaints_mapped.csv
+exports/complaints_mapped.parquet
 
 # Editor and OS clutter
 .vscode/

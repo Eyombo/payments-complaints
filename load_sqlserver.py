@@ -1,9 +1,10 @@
-# Copy the clean complaints from DuckDB into SQL Server Express.
+# Copy the mapped complaints from DuckDB into SQL Server Express.
 # Run after data.py, with Python 3.13: `py -3.13 load_sqlserver.py`
 #
 # DuckDB stays the place where the data is loaded and cleaned (sql/ folder).
-# This script publishes the finished `complaints_clean` view to a SQL Server
-# database, so Power BI, SSMS or any other tool can query it on the server.
+# This script publishes the finished `complaints_mapped` view (clean data +
+# root cause and owner team) to a SQL Server database, so Power BI, SSMS or
+# any other tool can query it on the server.
 #
 # Steps:
 #   1. run sql_server/01_create_table.sql  (create database + empty table)
@@ -37,6 +38,7 @@ COLUMNS = [
     "company", "company_public_response", "company_response",
     "timely_response", "state", "zip_code", "submitted_via",
     "is_older_american", "is_servicemember",
+    "root_cause", "owner_team",
 ]
 
 
@@ -75,12 +77,12 @@ run_sql_file(cursor, Path("sql_server/01_create_table.sql"))
 
 # Step 2: read every clean row from DuckDB (read_only, so nothing changes there).
 duck = duckdb.connect("data/complaints.duckdb", read_only=True)
-rows = duck.sql(f"SELECT {', '.join(COLUMNS)} FROM complaints_clean").fetchall()
+rows = duck.sql(f"SELECT {', '.join(COLUMNS)} FROM complaints_mapped").fetchall()
 duck.close()
 
 # Build "INSERT INTO ... VALUES (?, ?, ...)"; each ? is filled from one row.
 insert_sql = (
-    f"INSERT INTO PaymentsComplaints.dbo.complaints_clean ({', '.join(COLUMNS)}) "
+    f"INSERT INTO PaymentsComplaints.dbo.complaints_mapped ({', '.join(COLUMNS)}) "
     f"VALUES ({', '.join('?' for _ in COLUMNS)})"
 )
 

@@ -1,5 +1,5 @@
--- 06_root_cause_mapping.sql
--- Step 6: load the issue -> root cause -> owner team mapping, and check that
+-- 04_root_cause_mapping.sql
+-- Step 4: load the issue -> root cause -> owner team mapping, and check that
 -- every issue in the complaints is mapped exactly once.
 --
 -- The mapping lives in sql/seeds/issue_root_cause.csv, a small hand-made
