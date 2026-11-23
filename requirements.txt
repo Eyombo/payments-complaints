@@ -6,3 +6,4 @@ pyarrow
 jupyter
 ollama
 openpyxl
+pyodbc     # connects Python to SQL Server (load_sqlserver.py)

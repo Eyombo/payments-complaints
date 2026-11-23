@@ -31,6 +31,7 @@ CSV  →  01_load_raw  →  02_clean_view  →  03_checks  →  04_export  →  
 2. **Clean** (`sql/02_clean_view.sql`): a typed view `complaints_clean` parses the ISO 8601 UTC timestamps, turns the literal `"None"` into NULL, masks out `XXXXX` ZIP codes, splits Tags into two flags and adds `days_to_company`.
 3. **Check** (`sql/03_checks.sql`): row counts match (37,218 in and out), no dates fail to parse, plus a summary of the date range and response times.
 4. **Export** (`sql/04_export.sql`): writes the clean data to CSV and Parquet for Power BI.
+   - **SQL Server** (`load_sqlserver.py`): optionally also publishes the clean data to a SQL Server Express database `PaymentsComplaints`, table `dbo.complaints_clean`, with T-SQL scripts in `sql_server/` (create table, then checks that match the DuckDB results).
 5. **Analyse**: TODO (Sessions 1.3–1.4): issue shares, monthly trend, company timely-response ranking with a minimum-volume threshold.
 6. **Dashboard**: TODO (Sessions 1.5–1.6): Power BI, 3 pages (overview, issues, companies).
 
@@ -73,6 +74,8 @@ cd payments-complaints
 py -3.13 -m pip install -r requirements.txt
 # download the CSV to data\complaints.csv (see data/README.md), then:
 py -3.13 data.py
+# optional: copy the clean data into SQL Server Express (needs ODBC Driver 17)
+py -3.13 load_sqlserver.py
 ```
 
 `data.py` runs every file in `sql/` in numbered order and writes `exports/complaints_clean.parquet`, which the Power BI report loads.

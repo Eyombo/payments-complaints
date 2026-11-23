@@ -1,0 +1,17 @@
+issue,root_cause,owner_team
+Fraud or scam,Fraud and unauthorized activity,Fraud and risk operations
+Unauthorized transactions or other transaction problem,Fraud and unauthorized activity,Fraud and risk operations
+Other transaction problem,Transaction failure or delay,Payment operations
+Money was not available when promised,Transaction failure or delay,Payment operations
+Wrong amount charged or received,Transaction failure or delay,Payment operations
+Problem adding money,Transaction failure or delay,Payment operations
+Lost or stolen money order,Transaction failure or delay,Payment operations
+Trouble accessing funds in your mobile or digital wallet,Account access and management,Account operations
+"Managing, opening, or closing your mobile wallet account",Account access and management,Account operations
+Unexpected or other fees,Fees and disclosures,Product and compliance
+Confusing or missing disclosures,Fees and disclosures,Product and compliance
+Confusing or misleading advertising or marketing,Fees and disclosures,Product and compliance
+Incorrect exchange rate,Fees and disclosures,Product and compliance
+"Overdraft, savings, or rewards features",Fees and disclosures,Product and compliance
+Problem with customer service,Customer service,Customer service
+Other service problem,Customer service,Customer service
