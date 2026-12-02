@@ -15,6 +15,10 @@
 -- - Tags combine two flags in one string, so they are split into two columns.
 -- - No duplicate Complaint IDs and no complaint was sent to a company before
 --   it was received, so no rows need to be filtered out.
+-- - One company is spelled two ways ("First Technology Federal Credit Union"
+--   and "FIRST TECHNOLOGY FEDERAL CREDIT UNION"). DuckDB treats these as two
+--   companies, but Power BI ignores case and saw a duplicate, which broke the
+--   company relationship. Each company now uses one spelling (see below).
 
 -- The old `complaints` table from clean.py is replaced by this view.
 DROP TABLE IF EXISTS complaints;
@@ -36,6 +40,22 @@ WITH parsed AS (
     strptime("Date received",        '%Y-%m-%dT%H:%M:%S.%gZ') AS received_ts,
     strptime("Date sent to company", '%Y-%m-%dT%H:%M:%S.%gZ') AS sent_ts
   FROM raw
+),
+
+-- One spelling per company. Names are grouped the way Power BI compares
+-- them (lower case, outer spaces trimmed), and each group keeps the spelling
+-- used most often. arg_max(spelling, n) returns the spelling with the
+-- highest count n; if two spellings tie, the alphabetically last one wins,
+-- so the choice is the same on every run.
+company_spellings AS (
+  SELECT lower(trim("Company")) AS company_key, "Company" AS spelling, COUNT(*) AS n
+  FROM raw
+  GROUP BY ALL
+),
+company_names AS (
+  SELECT company_key, arg_max(spelling, (n, spelling)) AS company
+  FROM company_spellings
+  GROUP BY company_key
 )
 
 SELECT
@@ -62,8 +82,9 @@ SELECT
   "Sub-product"                                 AS sub_product,
   "Issue"                                       AS issue,
 
-  -- Which company it is about, and how the company replied.
-  "Company"                                     AS company,
+  -- Which company it is about (one spelling per company, from the join
+  -- below), and how the company replied.
+  cn.company                                    AS company,
   NULLIF("Company public response", 'None')     AS company_public_response,
   "Company response to consumer"                AS company_response,
 
@@ -79,4 +100,8 @@ SELECT
   coalesce(contains("Tags", 'Older American'), false) AS is_older_american,
   coalesce(contains("Tags", 'Servicemember'), false)  AS is_servicemember
 
-FROM parsed;
+FROM parsed
+-- Swap each raw company name for its single chosen spelling. Every raw name
+-- has exactly one match here, so the join neither adds nor drops rows.
+JOIN company_names AS cn
+  ON cn.company_key = lower(trim(parsed."Company"));

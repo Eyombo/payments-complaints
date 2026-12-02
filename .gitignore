@@ -16,6 +16,8 @@ exports/complaints_clean.csv
 exports/complaints_clean.parquet
 exports/complaints_mapped.csv
 exports/complaints_mapped.parquet
+# Power BI model files are rebuilt by 11_export.sql too.
+exports/powerbi/
 
 # Editor and OS clutter
 .vscode/

@@ -1,0 +1,32 @@
+rank_slowest,company,complaints,decided,untimely,pct_untimely,in_progress,pct_of_all_untimely,main_root_cause,main_root_cause_pct
+1,TClub Inc,286,286,246,86.0,0,31.1,Transaction failure or delay,77.6
+2,ROBINHOOD MARKETS INC.,688,675,50,7.4,13,6.3,Transaction failure or delay,46.9
+3,"Foris DAX, Inc.",179,139,8,5.8,40,1.0,Transaction failure or delay,49.2
+4,TransferWise Ltd,432,431,18,4.2,1,2.3,Transaction failure or delay,48.8
+5,"Skrill USA, Inc.",111,110,4,3.6,1,0.5,Account access and management,46.8
+6,"Coinbase, Inc.",897,884,16,1.8,13,2.0,Transaction failure or delay,54.3
+7,Payward Ventures Inc. dba Kraken,277,277,3,1.1,0,0.4,Transaction failure or delay,58.5
+8,"Block, Inc.",9889,9791,78,0.8,98,9.9,Fraud and unauthorized activity,55.5
+9,"BANK OF AMERICA, NATIONAL ASSOCIATION",1425,1311,7,0.5,114,0.9,Fraud and unauthorized activity,56.6
+10,"Remitly, Inc.",295,295,1,0.3,0,0.1,Transaction failure or delay,62.4
+11,"CITIBANK, N.A.",404,402,1,0.2,2,0.1,Transaction failure or delay,49.8
+12,"Paypal Holdings, Inc",9316,9062,0,0.0,254,0.0,Fraud and unauthorized activity,44.0
+12,JPMORGAN CHASE & CO.,1721,1708,0,0.0,13,0.0,Fraud and unauthorized activity,56.0
+12,Chime Financial Inc,1683,1558,0,0.0,125,0.0,Fraud and unauthorized activity,76.1
+12,WELLS FARGO & COMPANY,1553,1506,0,0.0,47,0.0,Fraud and unauthorized activity,65.2
+12,"Early Warning Services, LLC",699,699,0,0.0,0,0.0,Fraud and unauthorized activity,52.6
+12,"WESTERN UNION COMPANY, THE",611,611,0,0.0,0,0.0,Transaction failure or delay,56.0
+12,CAPITAL ONE FINANCIAL CORPORATION,372,364,0,0.0,8,0.0,Fraud and unauthorized activity,45.2
+12,NAVY FEDERAL CREDIT UNION,321,284,0,0.0,37,0.0,Fraud and unauthorized activity,65.1
+12,"SOFI TECHNOLOGIES, INC.",279,277,0,0.0,2,0.0,Fraud and unauthorized activity,50.2
+12,Winklevoss Exchange LLC,269,269,0,0.0,0,0.0,Transaction failure or delay,69.1
+12,MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC,264,249,0,0.0,15,0.0,Transaction failure or delay,67.8
+12,Meta Payments Inc.,239,209,0,0.0,30,0.0,Transaction failure or delay,31.4
+12,PNC Bank N.A.,234,204,0,0.0,30,0.0,Fraud and unauthorized activity,56.0
+12,TRUIST FINANCIAL CORPORATION,222,209,0,0.0,13,0.0,Fraud and unauthorized activity,57.7
+12,U.S. BANCORP,219,219,0,0.0,0,0.0,Fraud and unauthorized activity,53.4
+12,TD BANK US HOLDING COMPANY,202,197,0,0.0,5,0.0,Fraud and unauthorized activity,47.5
+12,UNITED SERVICES AUTOMOBILE ASSOCIATION,157,157,0,0.0,0,0.0,Fraud and unauthorized activity,58.0
+12,Google Compare Credit Cards Inc.,111,111,0,0.0,0,0.0,Fraud and unauthorized activity,50.5
+12,FIFTH THIRD FINANCIAL CORPORATION,109,102,0,0.0,7,0.0,Fraud and unauthorized activity,44.0
+12,"HUNTINGTON NATIONAL BANK, THE",105,104,0,0.0,1,0.0,Fraud and unauthorized activity,49.5

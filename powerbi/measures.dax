@@ -1,0 +1,86 @@
+// measures.dax
+// DAX measures for the Payments Complaint Intelligence dashboard.
+//
+// How to add one in Power BI Desktop: select the fact_complaints table in
+// the Data pane > Home > New measure > paste ONE measure (name = formula),
+// press Enter. Repeat for each. Lines starting with // are comments and can
+// be pasted too.
+//
+// A MEASURE is a formula that is recalculated for every cell of a visual,
+// using whatever filters that cell has (a month, a company, a slicer...).
+// That is why one "Complaints" measure gives the right number in a card, a
+// bar per root cause and a line per month, without any extra work.
+//
+// Each measure below mirrors a SQL query from the sql/ folder, so the
+// dashboard numbers can be checked against the SQL output.
+
+
+// ---- Volume ----------------------------------------------------------------
+
+// Number of complaints in the current filter context.
+// COUNTROWS counts the rows of a table: SQL's COUNT(*).
+Complaints =
+COUNTROWS ( fact_complaints )
+
+// Share of the total shown in the visual, e.g. each root cause's % of all
+// complaints. ALLSELECTED() removes the visual's own grouping (the root
+// cause on each bar) but keeps slicers, so the bars always add up to 100%.
+// This is DAX's version of SQL's SUM(COUNT(*)) OVER () grand-total trick.
+// Format as Percentage.
+% of Complaints =
+DIVIDE ( [Complaints], CALCULATE ( [Complaints], ALLSELECTED () ) )
+
+// Complaints per calendar day: fair across months of different lengths
+// (same logic as sql/07_monthly_trend.sql). dim_date only covers days that
+// are in the data, so partial months are divided by their real day count.
+Complaints per Day =
+DIVIDE ( [Complaints], COUNTROWS ( dim_date ) )
+
+// Change in the daily rate vs the previous month (SQL: LAG).
+// DATEADD shifts the date filter back one month; VAR stores a value once so
+// it can be reused. Needs dim_date marked as the date table. Format as %.
+MoM % (per day) =
+VAR CurrentRate = [Complaints per Day]
+VAR PreviousRate =
+    CALCULATE ( [Complaints per Day], DATEADD ( dim_date[date], -1, MONTH ) )
+RETURN
+    DIVIDE ( CurrentRate - PreviousRate, PreviousRate )
+
+
+// ---- Timeliness ------------------------------------------------------------
+// Measured on DECIDED complaints only: the 969 "In progress" complaints are
+// marked timely before their deadline, which would flatter the rate
+// (see sql/08_timely_response.sql).
+
+// CALCULATE(measure, condition) = the measure with an extra filter.
+// SQL equivalent: COUNT(*) FILTER (WHERE is_decided).
+Decided Complaints =
+CALCULATE ( [Complaints], fact_complaints[is_decided] = TRUE () )
+
+// Complaints the company answered after the CFPB deadline.
+// When there are no late replies, CALCULATE returns BLANK (counting zero
+// rows gives "nothing", not 0), so tables showed empty cells for companies
+// that were never late. COALESCE returns the first non-blank value, so those
+// show 0 instead: "never late" is a finding, not missing data. The % measures
+// below build on this one, so they show 0.0% too.
+Late Replies =
+COALESCE (
+    CALCULATE ( [Complaints], fact_complaints[is_untimely] = TRUE () ),
+    0
+)
+
+// Share of decided complaints answered late. Format as Percentage.
+// DIVIDE (not "/") returns blank instead of an error when dividing by 0.
+% Late Replies =
+DIVIDE ( [Late Replies], [Decided Complaints] )
+
+// Share answered on time. Written as a division rather than 1 - [% Late
+// Replies], so a company with no decided complaints shows blank, not 100%.
+% Timely =
+DIVIDE ( [Decided Complaints] - [Late Replies], [Decided Complaints] )
+
+// This row's share of ALL late replies in the data, ignoring every filter
+// and slicer (REMOVEFILTERS() with no arguments clears them all).
+// Shows where lateness piles up, e.g. TClub = 31%. Format as Percentage.
+Share of All Late Replies =
+DIVIDE ( [Late Replies], CALCULATE ( [Late Replies], REMOVEFILTERS () ) )

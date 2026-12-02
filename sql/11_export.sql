@@ -1,5 +1,5 @@
--- 07_export.sql
--- Step 7: export the mapped complaints to files that Power BI can import.
+-- 11_export.sql
+-- Step 11: export the mapped complaints to files that Power BI can import.
 --
 -- complaints_mapped is exported: the clean data plus root_cause and
 -- owner_team. `raw` is all text with "None" placeholders, so it is not
@@ -22,6 +22,22 @@ TO 'exports/complaints_mapped.csv'
 COPY complaints_mapped
 TO 'exports/complaints_mapped.parquet'
 (FORMAT parquet);
+
+-- Power BI star schema (built in 10_powerbi_model.sql): one Parquet file per
+-- table, in their own folder. In Power BI, load all four, then link them
+-- (see powerbi/README.md).
+COPY fact_complaints TO 'exports/powerbi/fact_complaints.parquet' (FORMAT parquet);
+COPY dim_date        TO 'exports/powerbi/dim_date.parquet'        (FORMAT parquet);
+COPY dim_company     TO 'exports/powerbi/dim_company.parquet'     (FORMAT parquet);
+COPY dim_root_cause  TO 'exports/powerbi/dim_root_cause.parquet'  (FORMAT parquet);
+
+-- Small summary tables from the analysis steps (07-09). Unlike the full
+-- exports, these are committed to GitHub: they are tiny, and they let
+-- anyone see the results without rebuilding the database.
+COPY monthly_trend        TO 'exports/summary_monthly_trend.csv'        (HEADER);
+COPY timely_by_root_cause TO 'exports/summary_timely_by_root_cause.csv' (HEADER);
+COPY (SELECT * FROM company_ranking ORDER BY rank_slowest, complaints DESC)
+                          TO 'exports/summary_company_ranking.csv'      (HEADER);
 
 -- Confirm what was written: row count read back from each exported file.
 SELECT

@@ -18,9 +18,10 @@ os.chdir(Path(__file__).resolve().parent)
 # GitHub by .gitignore, because it can be rebuilt from the CSV at any time.
 con = duckdb.connect("data/complaints.duckdb")
 
-# The export step (07_export.sql) writes files here; DuckDB's COPY cannot
-# create folders itself, so make sure it exists first.
-Path("exports").mkdir(exist_ok=True)
+# The export step (11_export.sql) writes files here; DuckDB's COPY cannot
+# create folders itself, so make sure they exist first.
+# parents=True also creates exports/ if it is missing.
+Path("exports/powerbi").mkdir(parents=True, exist_ok=True)
 
 # sorted() runs the files in numbered order, so each step can rely on the last.
 for sql_file in sorted(Path("sql").glob("*.sql")):
