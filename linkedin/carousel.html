@@ -1,0 +1,440 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Payments complaints carousel</title><style>
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0b1530; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: #f4f6fb; }
+.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; page-break-after: always; }
+/* The panorama: same gradient + shapes on every slide, shifted by the slide's index. */
+.pano { position: absolute; top: 0; width: 10800px; height: 1350px; background: linear-gradient(90deg, #0b1530 0.00%, #15154a 10.00%, #0e2a52 20.00%, #0a3340 30.00%, #1d1543 40.00%, #2a1235 50.00%, #1a1f4d 60.00%, #0b2c45 70.00%, #102a3d 80.00%, #151a40 90.00%, #0b1530 100.00%); }
+.pano-svg { position: absolute; inset: 0; }
+.content { position: absolute; inset: 96px 88px 160px 88px; display: flex; flex-direction: column; gap: 34px; }
+.kicker { color: #e76624; font-size: 28px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+h1 { font-size: 104px; line-height: 1.02; font-weight: 800; letter-spacing: -2px; margin-top: 60px; }
+h2 { font-size: 64px; line-height: 1.08; font-weight: 800; letter-spacing: -1px; }
+.lead { font-size: 40px; line-height: 1.35; color: #aab4c8; max-width: 860px; }
+.lead.small { font-size: 32px; }
+.lead b, .hero b, .note b { color: #f4f6fb; }
+.hero { display: flex; align-items: center; gap: 30px; font-size: 34px; line-height: 1.3; color: #aab4c8; }
+.hero .big { font-size: 150px; font-weight: 800; color: #e76624; letter-spacing: -4px; line-height: 1; flex: none; }
+.panel { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+          border-radius: 28px; padding: 30px 30px 26px; }
+.ptitle { font-size: 26px; color: #aab4c8; margin-bottom: 24px; }
+.note { font-size: 28px; line-height: 1.4; color: #aab4c8; }
+.lab { fill: #f4f6fb; font-size: 27px; font-family: "Segoe UI", sans-serif; }
+.val { fill: #f4f6fb; font-size: 27px; font-family: "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+.tick { fill: #aab4c8; font-size: 22px; font-family: "Segoe UI", sans-serif; }
+.legend { display: flex; gap: 36px; font-size: 26px; color: #f4f6fb; margin: -8px 0 18px; }
+.legend i { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-right: 10px; vertical-align: -3px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 10px; }
+.tile { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 28px;
+         padding: 34px; font-size: 28px; line-height: 1.35; color: #aab4c8; min-height: 250px; }
+.tile .num { font-size: 76px; font-weight: 800; color: #f4f6fb; margin-bottom: 8px; letter-spacing: -1px; }
+.source { font-size: 25px; line-height: 1.55; color: #aab4c8; border-left: 4px solid #e76624; padding-left: 22px; }
+.source b { color: #f4f6fb; }
+.compare { display: flex; align-items: center; gap: 28px; margin-top: 30px; }
+.cbox { flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+         border-radius: 28px; padding: 44px 36px; font-size: 32px; color: #aab4c8; }
+.cbox .num { font-size: 120px; font-weight: 800; color: #338ced; letter-spacing: -3px; line-height: 1.05; }
+.cbox.hl { border-color: #e76624; background: rgba(231,102,36,0.12); }
+.cbox.hl .num { color: #e76624; }
+.arrow { font-size: 80px; color: #aab4c8; }
+.actions { display: flex; flex-direction: column; gap: 30px; margin-top: 20px; }
+.act { display: flex; gap: 32px; align-items: flex-start; background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12); border-radius: 28px; padding: 36px; font-size: 32px;
+        line-height: 1.4; color: #aab4c8; }
+.act b { color: #f4f6fb; font-size: 38px; }
+.act .n { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #e76624; color: #fff;
+           font-size: 42px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.steps { display: flex; flex-direction: column; gap: 18px; }
+.step { font-size: 30px; line-height: 1.35; color: #aab4c8; padding: 22px 28px; border-radius: 22px;
+         background: rgba(255,255,255,0.06); border-left: 6px solid #338ced; }
+.step b { color: #f4f6fb; }
+.cta { font-size: 36px; line-height: 1.35; padding: 34px; border-radius: 28px; border: 2px solid #e76624;
+        background: rgba(231,102,36,0.12); }
+.spacer { flex: 1; }
+.byline { display: flex; justify-content: space-between; font-size: 34px; color: #aab4c8; }
+.byline b { color: #f4f6fb; }
+footer { position: absolute; left: 88px; right: 88px; bottom: 64px; display: flex; justify-content: space-between;
+          font-size: 22px; color: #aab4c8; letter-spacing: 1px; }
+.track { position: absolute; left: 88px; right: 88px; bottom: 44px; height: 5px; border-radius: 3px;
+          background: rgba(255,255,255,0.15); }
+.fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #338ced, #e76624); }
+</style></head>
+<body>
+<section class="slide">
+  <div class="pano" style="left:-0px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">Data project · December 2026</div>
+       <h1>What should a payments ops team fix first?</h1>
+       <p class="lead">I analysed <b>37,218</b> U.S. consumer complaints about money transfers
+       and digital wallets. Here’s what the data says.</p>
+       <div class="spacer"></div>
+       <div class="byline"><b>Basil Ado Eyombo</b><span>Swipe →</span></div></div>
+  <footer><span>Payments Complaint Intelligence</span><span>01 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:10%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-1080px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">The data</div>
+       <h2>One year of real complaints to the U.S. regulator</h2>
+       <div class="tiles">
+         <div class="tile"><div class="num">37,218</div><div>complaints</div></div>
+         <div class="tile"><div class="num">476</div><div>companies</div></div>
+         <div class="tile"><div class="num">12</div><div>months: 19 Oct 2025 – 16 Oct 2026</div></div>
+         <div class="tile"><div class="num">16 → 5</div><div>issue types grouped into root causes, each with an owner team</div></div>
+       </div>
+       <div class="spacer"></div>
+       <div class="source"><b>Source:</b> CFPB Consumer Complaint Database<br>
+       consumerfinance.gov/data-research/consumer-complaints<br>
+       Product: “Money transfer, virtual currency, or money service”</div></div>
+  <footer><span>Payments Complaint Intelligence</span><span>02 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:20%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-2160px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">Question 1</div>
+       <h2>What are customers complaining about?</h2>
+       <div class="hero"><span class="big">48%</span><span>of complaints are about <b>fraud</b>:
+       scams and unauthorised transactions.</span></div>
+       <div class="panel"><div class="ptitle">Complaints by root cause</div>
+       <svg width="900" height="340" viewBox="0 0 900 340"><text x="310" y="23.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="700">Fraud</text><path d="M330,0 H724.0 Q730.0,0 730.0,6 V40 Q730.0,46 724.0,46 H330 Z" fill="#e76624"/><text x="744.0" y="23.0" dominant-baseline="central" class="val" font-weight="700">17,878</text><text x="310" y="91.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Transaction failure</text><path d="M330,68 H536.2608792929858 Q542.2608792929858,68 542.2608792929858,74 V108 Q542.2608792929858,114 536.2608792929858,114 H330 Z" fill="#338ced"/><text x="556.2608792929858" y="91.0" dominant-baseline="central" class="val" font-weight="400">9,487</text><text x="310" y="159.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Account access</text><path d="M330,136 H468.0653316925831 Q474.0653316925831,136 474.0653316925831,142 V176 Q474.0653316925831,182 468.0653316925831,182 H330 Z" fill="#338ced"/><text x="488.0653316925831" y="159.0" dominant-baseline="central" class="val" font-weight="400">6,439</text><text x="310" y="227.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Fees &amp; disclosures</text><path d="M330,204 H364.42957825260095 Q370.42957825260095,204 370.42957825260095,210 V244 Q370.42957825260095,250 364.42957825260095,250 H330 Z" fill="#338ced"/><text x="384.42957825260095" y="227.0" dominant-baseline="central" class="val" font-weight="400">1,807</text><text x="310" y="295.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Customer service</text><path d="M330,272 H359.9548047880076 Q365.9548047880076,272 365.9548047880076,278 V312 Q365.9548047880076,318 359.9548047880076,318 H330 Z" fill="#338ced"/><text x="379.9548047880076" y="295.0" dominant-baseline="central" class="val" font-weight="400">1,607</text><line x1="330" x2="330" y1="-8" y2="326" stroke="rgba(255,255,255,0.35)" stroke-width="2"/></svg></div></div>
+  <footer><span>Payments Complaint Intelligence</span><span>03 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:30%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-3240px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">Question 2</div>
+       <h2>Is it getting worse?</h2>
+       <div class="hero"><span class="big">+32%</span><span>more complaints per day,
+       from Nov 2025 to Sep 2026.</span></div>
+       <div class="panel"><div class="ptitle">Average complaints per day, full months only</div>
+       <svg width="900" height="470" viewBox="0 0 900 470"><line x1="70" x2="870" y1="410.0" y2="410.0" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="56" y="410.0" text-anchor="end" dominant-baseline="central" class="tick">80</text><line x1="70" x2="870" y1="315.0" y2="315.0" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="56" y="315.0" text-anchor="end" dominant-baseline="central" class="tick">90</text><line x1="70" x2="870" y1="220.0" y2="220.0" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="56" y="220.0" text-anchor="end" dominant-baseline="central" class="tick">100</text><line x1="70" x2="870" y1="125.0" y2="125.0" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="56" y="125.0" text-anchor="end" dominant-baseline="central" class="tick">110</text><line x1="70" x2="870" y1="30.0" y2="30.0" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="56" y="30.0" text-anchor="end" dominant-baseline="central" class="tick">120</text><text x="70.0" y="452" text-anchor="middle" class="tick">Nov</text><text x="230.0" y="452" text-anchor="middle" class="tick">Jan</text><text x="390.0" y="452" text-anchor="middle" class="tick">Mar</text><text x="550.0" y="452" text-anchor="middle" class="tick">May</text><text x="710.0" y="452" text-anchor="middle" class="tick">Jul</text><text x="870.0" y="452" text-anchor="middle" class="tick">Sep</text><path d="M70.0,345.4 L150.0,204.8 L230.0,104.1 L310.0,231.4 L390.0,129.8 L470.0,74.7 L550.0,184.8 L630.0,206.7 L710.0,95.6 L790.0,173.4 L870.0,79.4" fill="none" stroke="#338ced" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="345.40000000000003" r="10" fill="#338ced" stroke="#0b1530" stroke-width="3"/><text x="86.0" y="319.40000000000003" text-anchor="start" class="val" font-weight="700">87 / day</text><circle cx="870.0" cy="79.40000000000003" r="10" fill="#e76624" stroke="#0b1530" stroke-width="3"/><text x="854.0" y="53.400000000000034" text-anchor="end" class="val" font-weight="700">115 / day</text></svg></div>
+       <p class="note">Per day, so short months like February compare fairly.</p></div>
+  <footer><span>Payments Complaint Intelligence</span><span>04 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:40%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-4320px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">Question 3</div>
+       <h2>Are customers answered on time?</h2>
+       <div class="hero"><span class="big">97.8%</span><span>are. But the late replies
+       aren’t spread evenly, and fraud isn’t where people wait.</span></div>
+       <div class="panel"><div class="ptitle">% of complaints answered late, by root cause</div>
+       <svg width="900" height="340" viewBox="0 0 900 340"><text x="310" y="23.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="700">Transaction failure</text><path d="M330,0 H724.0 Q730.0,0 730.0,6 V40 Q730.0,46 724.0,46 H330 Z" fill="#e76624"/><text x="744.0" y="23.0" dominant-baseline="central" class="val" font-weight="700">4.4%</text><text x="310" y="91.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Fees &amp; disclosures</text><path d="M330,68 H587.6363636363636 Q593.6363636363636,68 593.6363636363636,74 V108 Q593.6363636363636,114 587.6363636363636,114 H330 Z" fill="#338ced"/><text x="607.6363636363636" y="91.0" dominant-baseline="central" class="val" font-weight="400">2.9%</text><text x="310" y="159.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Customer service</text><path d="M330,136 H542.1818181818181 Q548.1818181818181,136 548.1818181818181,142 V176 Q548.1818181818181,182 542.1818181818181,182 H330 Z" fill="#338ced"/><text x="562.1818181818181" y="159.0" dominant-baseline="central" class="val" font-weight="400">2.4%</text><text x="310" y="227.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Fraud</text><path d="M330,204 H442.1818181818182 Q448.1818181818182,204 448.1818181818182,210 V244 Q448.1818181818182,250 442.1818181818182,250 H330 Z" fill="#338ced"/><text x="462.1818181818182" y="227.0" dominant-baseline="central" class="val" font-weight="400">1.3%</text><text x="310" y="295.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Account access</text><path d="M330,272 H424.0 Q430.0,272 430.0,278 V312 Q430.0,318 424.0,318 H330 Z" fill="#338ced"/><text x="444.0" y="295.0" dominant-baseline="central" class="val" font-weight="400">1.1%</text><line x1="330" x2="330" y1="-8" y2="326" stroke="rgba(255,255,255,0.35)" stroke-width="2"/></svg></div>
+       <p class="note">Late = the company replied after the CFPB deadline.</p></div>
+  <footer><span>Payments Complaint Intelligence</span><span>05 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:50%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-5400px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">Question 4</div>
+       <h2>Where do the late replies come from?</h2>
+       <div class="hero"><span class="big">1</span><span>company. <b>TClub</b> answered
+       <b>86%</b> of its complaints late.</span></div>
+       <div class="compare">
+         <div class="cbox"><div class="num">0.8%</div><div>of all complaints</div></div>
+         <div class="arrow">→</div>
+         <div class="cbox hl"><div class="num">31%</div><div>of all late replies</div></div>
+       </div>
+       <div class="spacer"></div>
+       <p class="note">246 of TClub’s 286 complaints got a late reply: almost 1 in 3 of the
+       791 late replies in the whole dataset.</p></div>
+  <footer><span>Payments Complaint Intelligence</span><span>06 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:60%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-6480px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">The ranking</div>
+       <h2>The 10 latest-replying companies</h2>
+       <div class="panel"><div class="ptitle">% answered late · companies with 100+ complaints</div>
+       <svg width="900" height="580" viewBox="0 0 900 580"><text x="330" y="20.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="700">TClub Inc</text><path d="M350,0 H724.0 Q730.0,0 730.0,6 V34 Q730.0,40 724.0,40 H350 Z" fill="#e76624"/><text x="744.0" y="20.0" dominant-baseline="central" class="val" font-weight="700">86.0%</text><text x="330" y="78.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Robinhood Markets</text><path d="M350,58 H376.69767441860466 Q382.69767441860466,58 382.69767441860466,64 V92 Q382.69767441860466,98 376.69767441860466,98 H350 Z" fill="#338ced"/><text x="396.69767441860466" y="78.0" dominant-baseline="central" class="val" font-weight="400">7.4%</text><text x="330" y="136.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Foris DAX, Inc.</text><path d="M350,116 H369.62790697674416 Q375.62790697674416,116 375.62790697674416,122 V150 Q375.62790697674416,156 369.62790697674416,156 H350 Z" fill="#338ced"/><text x="389.62790697674416" y="136.0" dominant-baseline="central" class="val" font-weight="400">5.8%</text><text x="330" y="194.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">TransferWise (Wise)</text><path d="M350,174 H362.5581395348837 Q368.5581395348837,174 368.5581395348837,180 V208 Q368.5581395348837,214 362.5581395348837,214 H350 Z" fill="#338ced"/><text x="382.5581395348837" y="194.0" dominant-baseline="central" class="val" font-weight="400">4.2%</text><text x="330" y="252.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Skrill USA</text><path d="M350,232 H359.90697674418607 Q365.90697674418607,232 365.90697674418607,238 V266 Q365.90697674418607,272 359.90697674418607,272 H350 Z" fill="#338ced"/><text x="379.90697674418607" y="252.0" dominant-baseline="central" class="val" font-weight="400">3.6%</text><text x="330" y="310.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Coinbase</text><path d="M350,290 H353.9767441860465 Q357.95348837209303,290 357.95348837209303,293.9767441860465 V326.0232558139535 Q357.95348837209303,330 353.9767441860465,330 H350 Z" fill="#338ced"/><text x="371.95348837209303" y="310.0" dominant-baseline="central" class="val" font-weight="400">1.8%</text><text x="330" y="368.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Payward (Kraken)</text><path d="M350,348 H352.4302325581395 Q354.86046511627904,348 354.86046511627904,350.43023255813955 V385.56976744186045 Q354.86046511627904,388 352.4302325581395,388 H350 Z" fill="#338ced"/><text x="368.86046511627904" y="368.0" dominant-baseline="central" class="val" font-weight="400">1.1%</text><text x="330" y="426.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Block, Inc.</text><path d="M350,406 H352.0 Q354,406 354,408.0 V444.0 Q354,446 352.0,446 H350 Z" fill="#338ced"/><text x="368" y="426.0" dominant-baseline="central" class="val" font-weight="400">0.8%</text><text x="330" y="484.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Bank of America</text><path d="M350,464 H352.0 Q354,464 354,466.0 V502.0 Q354,504 352.0,504 H350 Z" fill="#338ced"/><text x="368" y="484.0" dominant-baseline="central" class="val" font-weight="400">0.5%</text><text x="330" y="542.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Remitly</text><path d="M350,522 H352.0 Q354,522 354,524.0 V560.0 Q354,562 352.0,562 H350 Z" fill="#338ced"/><text x="368" y="542.0" dominant-baseline="central" class="val" font-weight="400">0.3%</text><line x1="350" x2="350" y1="-8" y2="570" stroke="rgba(255,255,255,0.35)" stroke-width="2"/></svg></div>
+       <p class="note"><b>20 of the 31</b> largest companies were never late, including
+       PayPal, Chase, Wells Fargo and Chime.</p></div>
+  <footer><span>Payments Complaint Intelligence</span><span>07 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:70%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-7560px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">The check that changed my conclusion</div>
+       <h2>Before blaming a team, check for one big player</h2>
+       <p class="lead small">Transaction failures looked slowest. But TClub’s complaints are
+       mostly transaction failures, so I re-ran it without TClub.</p>
+       <div class="panel"><div class="ptitle">% answered late, by root cause</div><div class="legend"><span><i style="background:#338ced"></i>All companies</span><span><i style="background:#e76624"></i>Without TClub</span></div>
+       <svg width="900" height="490" viewBox="0 -40 900 490"><line x1="290.0" x2="290.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="290.0" y="436" text-anchor="middle" class="tick">0%</text><line x1="404.0" x2="404.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="404.0" y="436" text-anchor="middle" class="tick">1%</text><line x1="518.0" x2="518.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="518.0" y="436" text-anchor="middle" class="tick">2%</text><line x1="632.0" x2="632.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="632.0" y="436" text-anchor="middle" class="tick">3%</text><line x1="746.0" x2="746.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="746.0" y="436" text-anchor="middle" class="tick">4%</text><line x1="860.0" x2="860.0" y1="0" y2="400" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><text x="860.0" y="436" text-anchor="middle" class="tick">5%</text><text x="266" y="40.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="700">Transaction failure</text><line x1="571.58" x2="795.02" y1="40.0" y2="40.0" stroke="rgba(255,255,255,0.45)" stroke-width="4"/><circle cx="795.02" cy="40.0" r="13" fill="#338ced" stroke="#0b1530" stroke-width="3"/><circle cx="571.58" cy="40.0" r="13" fill="#e76624" stroke="#0b1530" stroke-width="3"/><text x="819.02" y="40.0" dominant-baseline="central" class="val">4.4%</text><text x="571.58" y="8.0" text-anchor="middle" class="val" fill="#e76624">2.5%</text><text x="266" y="120.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Fees &amp; disclosures</text><line x1="573.86" x2="617.1800000000001" y1="120.0" y2="120.0" stroke="rgba(255,255,255,0.45)" stroke-width="4"/><circle cx="617.1800000000001" cy="120.0" r="13" fill="#338ced" stroke="#0b1530" stroke-width="3"/><circle cx="573.86" cy="120.0" r="13" fill="#e76624" stroke="#0b1530" stroke-width="3"/><text x="266" y="200.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Customer service</text><line x1="530.54" x2="559.04" y1="200.0" y2="200.0" stroke="rgba(255,255,255,0.45)" stroke-width="4"/><circle cx="559.04" cy="200.0" r="13" fill="#338ced" stroke="#0b1530" stroke-width="3"/><circle cx="530.54" cy="200.0" r="13" fill="#e76624" stroke="#0b1530" stroke-width="3"/><text x="266" y="280.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Fraud</text><line x1="408.56" x2="439.34000000000003" y1="280.0" y2="280.0" stroke="rgba(255,255,255,0.45)" stroke-width="4"/><circle cx="439.34000000000003" cy="280.0" r="13" fill="#338ced" stroke="#0b1530" stroke-width="3"/><circle cx="408.56" cy="280.0" r="13" fill="#e76624" stroke="#0b1530" stroke-width="3"/><text x="266" y="360.0" text-anchor="end" dominant-baseline="central" class="lab" font-weight="400">Account access</text><line x1="409.7" x2="411.98" y1="360.0" y2="360.0" stroke="rgba(255,255,255,0.45)" stroke-width="4"/><circle cx="411.98" cy="360.0" r="13" fill="#338ced" stroke="#0b1530" stroke-width="3"/><circle cx="409.7" cy="360.0" r="13" fill="#e76624" stroke="#0b1530" stroke-width="3"/></svg></div>
+       <p class="note">4.4% → 2.5%: level with fees, still about twice the rate for fraud.</p></div>
+  <footer><span>Payments Complaint Intelligence</span><span>08 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:80%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-8640px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">So what</div>
+       <h2>What I’d fix first</h2>
+       <div class="actions">
+         <div class="act"><div class="n">1</div><div><b>Escalate TClub.</b><br>One partner
+         causes 31% of late replies. Fix it at the source.</div></div>
+         <div class="act"><div class="n">2</div><div><b>Prevent fraud, don’t just answer it.</b><br>
+         48% of complaints, already answered on time. The win is fewer scams getting through.</div></div>
+         <div class="act"><div class="n">3</div><div><b>Plan for more volume.</b><br>+32% complaints
+         per day in a year. Staff for today’s rate, not last year’s.</div></div>
+       </div></div>
+  <footer><span>Payments Complaint Intelligence</span><span>09 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:90%"></div></div>
+</section>
+<section class="slide">
+  <div class="pano" style="left:-9720px">
+<svg class="pano-svg" width="10800" height="1350" viewBox="0 0 10800 1350"
+     xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowBlue">
+      <stop offset="0" stop-color="#338ced" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#338ced" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange">
+      <stop offset="0" stop-color="#e76624" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e76624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="waveInk" x1="0" x2="1">
+      <stop offset="0" stop-color="#338ced"/>
+      <stop offset="0.5" stop-color="#e76624"/>
+      <stop offset="1" stop-color="#338ced"/>
+    </linearGradient>
+  </defs>
+  <circle cx="0" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="1080" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="2160" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="3240" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="4320" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="5400" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="6480" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="7560" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="8640" cy="230" r="430" fill="url(#glowBlue)"/><circle cx="9720" cy="1120" r="430" fill="url(#glowOrange)"/><circle cx="10800" cy="230" r="430" fill="url(#glowBlue)"/>
+  <!-- Waves sit in the bottom strip, below the content area (content ends
+       160 px from the bottom), so they never run behind text. -->
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="70" opacity="0.07"/>
+  <path d="M 0 1290 C 216.0 1250, 324.0 1250, 540.0 1290 C 756.0 1330, 864.0 1330, 1080.0 1290 C 1296.0 1250, 1404.0 1250, 1620.0 1290 C 1836.0 1330, 1944.0 1330, 2160.0 1290 C 2376.0 1250, 2484.0 1250, 2700.0 1290 C 2916.0 1330, 3024.0 1330, 3240.0 1290 C 3456.0 1250, 3564.0 1250, 3780.0 1290 C 3996.0 1330, 4104.0 1330, 4320.0 1290 C 4536.0 1250, 4644.0 1250, 4860.0 1290 C 5076.0 1330, 5184.0 1330, 5400.0 1290 C 5616.0 1250, 5724.0 1250, 5940.0 1290 C 6156.0 1330, 6264.0 1330, 6480.0 1290 C 6696.0 1250, 6804.0 1250, 7020.0 1290 C 7236.0 1330, 7344.0 1330, 7560.0 1290 C 7776.0 1250, 7884.0 1250, 8100.0 1290 C 8316.0 1330, 8424.0 1330, 8640.0 1290 C 8856.0 1250, 8964.0 1250, 9180.0 1290 C 9396.0 1330, 9504.0 1330, 9720.0 1290 C 9936.0 1250, 10044.0 1250, 10260.0 1290 C 10476.0 1330, 10584.0 1330, 10800.0 1290" fill="none" stroke="url(#waveInk)" stroke-width="3" opacity="0.55"/>
+  <path d="M 0 1305 C 216.0 1333, 324.0 1333, 540.0 1305 C 756.0 1277, 864.0 1277, 1080.0 1305 C 1296.0 1333, 1404.0 1333, 1620.0 1305 C 1836.0 1277, 1944.0 1277, 2160.0 1305 C 2376.0 1333, 2484.0 1333, 2700.0 1305 C 2916.0 1277, 3024.0 1277, 3240.0 1305 C 3456.0 1333, 3564.0 1333, 3780.0 1305 C 3996.0 1277, 4104.0 1277, 4320.0 1305 C 4536.0 1333, 4644.0 1333, 4860.0 1305 C 5076.0 1277, 5184.0 1277, 5400.0 1305 C 5616.0 1333, 5724.0 1333, 5940.0 1305 C 6156.0 1277, 6264.0 1277, 6480.0 1305 C 6696.0 1333, 6804.0 1333, 7020.0 1305 C 7236.0 1277, 7344.0 1277, 7560.0 1305 C 7776.0 1333, 7884.0 1333, 8100.0 1305 C 8316.0 1277, 8424.0 1277, 8640.0 1305 C 8856.0 1333, 8964.0 1333, 9180.0 1305 C 9396.0 1277, 9504.0 1277, 9720.0 1305 C 9936.0 1333, 10044.0 1333, 10260.0 1305 C 10476.0 1277, 10584.0 1277, 10800.0 1305" fill="none" stroke="url(#waveInk)" stroke-width="2" opacity="0.30"/>
+</svg></div>
+  <div class="content"><div class="kicker">How I built it</div>
+       <h2>From raw CSV to dashboard</h2>
+       <div class="steps">
+         <div class="step"><b>SQL pipeline in DuckDB</b>: 11 steps, with checks that stop the run if the data breaks</div>
+         <div class="step"><b>Root-cause mapping</b>: 16 issues → 5 causes → owner teams</div>
+         <div class="step"><b>Star schema + DAX in Power BI</b>: every number checked against the SQL</div>
+         <div class="step"><b>Published to SQL Server</b> as a second, production-style copy</div>
+       </div>
+       <div class="spacer"></div>
+       <div class="cta">When late replies cluster in one partner, do you escalate first, or fix
+       your own process? <b>Tell me in the comments.</b></div>
+       <div class="source"><b>Code, dashboard &amp; build report:</b> github.com/Eyombo/payments-complaints<br>
+       <b>Data:</b> CFPB Consumer Complaint Database · <b>Basil Ado Eyombo</b></div></div>
+  <footer><span>Payments Complaint Intelligence</span><span>10 / 10</span></footer>
+  <div class="track"><div class="fill" style="width:100%"></div></div>
+</section></body></html>

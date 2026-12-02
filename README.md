@@ -22,6 +22,8 @@ The raw data isn't stored in this repo. [data/README.md](data/README.md) explain
 
 ## Method
 
+For every step in detail (what was done, why, the checks, and the problems fixed along the way), see the [build report](docs/BUILD_REPORT.md).
+
 ```
 CSV → 01 load → 02 clean → 03 checks → 04 map root causes → 05 join → 06–09 analysis → 10 star schema → 11 export → Power BI
       (text)    (typed)    (sanity)    (seed CSV + checks)   (+teams)  (shares, trend,  (fact + dims)    (Parquet)
@@ -114,6 +116,8 @@ payments-complaints/
 ├── data/              raw CSV + DuckDB file (not in Git)
 ├── exports/           files for Power BI
 ├── images/            dashboard screenshots
+├── docs/              step-by-step build report
+├── linkedin/          carousel generator (Python → HTML → PDF) and the PDF
 ├── BRIEF.md           one-page ops brief
 └── LEARNING_LOG.md    what I learned each session
 ```
